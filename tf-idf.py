@@ -5,7 +5,7 @@ D: corpus (list containing documents lists [d_1, d_2, d_3, ..., d_n])
 '''
 import pandas as f
 
-data=f.read_csv("news.csv")
+data=f.read_csv("WELFake_Dataset.csv")
 
 print(data.shape)
 
