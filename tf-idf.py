@@ -106,3 +106,50 @@ w, b = Train(X, Y, 1, 2000)
 
 print(Predict(["great", "good", "story"], D, vocab, w, b))
 print(Predict(["terrible", "boring"], D, vocab, w, b))
+texts = data["text"].astype(str).tolist()
+labels = data["label"].tolist()
+
+split = int(len(texts) * 0.8)
+
+train_texts = texts[:split]
+test_texts = texts[split:]
+
+train_labels = labels[:split]
+test_labels = labels[split:]
+
+vocab = []
+
+for text in train_texts:
+    for word in text.split():
+        if word not in vocab:
+            vocab.append(word)
+
+D_train = []
+
+for text in train_texts:
+    D_train.append(text.split())
+
+X_train = []
+
+for d in D_train:
+    X_train.append(Vectorize(d, D_train, vocab))
+
+w, b = Train(X_train, train_labels, 0.1, 50)
+
+correct = 0
+
+for text, label in zip(test_texts, test_labels):
+
+    result = Predict(text.split(), D_train, vocab, w, b)
+
+    if result >= 0.5:
+        pred = 1
+    else:
+        pred = 0
+
+    if pred == label:
+        correct += 1
+
+accuracy = correct / len(test_labels)
+
+print("Accuracy:", accuracy)
