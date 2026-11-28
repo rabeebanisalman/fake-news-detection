@@ -3,6 +3,18 @@ t: term
 d: document (list containing terms [t_1, t_2, t_3, ..., t_n])
 D: corpus (list containing documents lists [d_1, d_2, d_3, ..., d_n])
 '''
+import pandas as d
+
+data=d.read_csv("news.csv")
+
+print(data.shape)
+
+print(data.columns)
+
+print(data.head())
+
+
+data.info
 
 import math
 
